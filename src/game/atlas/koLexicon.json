@@ -1,0 +1,765 @@
+{
+  "books": {
+    "chunhyang": {
+      "titleKo": "춘향전",
+      "authorKo": "작자·창작 연대 미상",
+      "author": "作者不详（盘索里说唱传统）",
+      "subtitleKo": "춘향전",
+      "word": "광한루",
+      "wordRoman": "gwanghanru",
+      "syllables": [
+        {
+          "char": "광",
+          "roman": "gwang"
+        },
+        {
+          "char": "한",
+          "roman": "han"
+        },
+        {
+          "char": "루",
+          "roman": "ru"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "사랑",
+          "roman": "sarang",
+          "kind": "固有词",
+          "meaning": "爱、爱情",
+          "note": "盘索里叙事最核心的情感动力"
+        },
+        {
+          "word": "사람",
+          "roman": "saram",
+          "kind": "固有词",
+          "meaning": "人",
+          "note": "身份制度下的人"
+        },
+        {
+          "word": "이별",
+          "roman": "ibyeol",
+          "kind": "汉字词",
+          "meaning": "离别",
+          "note": "李梦龙赴京与春香分别",
+          "hanja": "離別"
+        },
+        {
+          "word": "신분",
+          "roman": "sinbun",
+          "kind": "汉字词",
+          "meaning": "身份、阶层",
+          "note": "两班与贱民之隔",
+          "hanja": "身分"
+        },
+        {
+          "word": "세상",
+          "roman": "sesang",
+          "kind": "固有词",
+          "meaning": "世间、社会",
+          "note": "门第秩序与世道批判"
+        }
+      ],
+      "bookTitleVerifiedInSource": true
+    },
+    "simcheong": {
+      "titleKo": "심청전",
+      "authorKo": "작자·창작 연대 미상",
+      "author": "作者不详（盘索里与小说传统）",
+      "subtitleKo": "심청전",
+      "word": "인당수",
+      "wordRoman": "indangsu",
+      "syllables": [
+        {
+          "char": "인",
+          "roman": "in"
+        },
+        {
+          "char": "당",
+          "roman": "dang"
+        },
+        {
+          "char": "수",
+          "roman": "su"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "인당수",
+          "roman": "indangsu",
+          "kind": "固有词",
+          "meaning": "印塘水（海域名）",
+          "note": "沈清投身的深海海域，人名地名专名"
+        },
+        {
+          "word": "아버지",
+          "roman": "abeoji",
+          "kind": "固有词",
+          "meaning": "父亲",
+          "note": "盲父与女儿的伦理牵绊"
+        },
+        {
+          "word": "용왕",
+          "roman": "yongwang",
+          "kind": "汉字词",
+          "meaning": "龙王",
+          "note": "海底龙宫之主",
+          "hanja": "龍王"
+        },
+        {
+          "word": "노래",
+          "roman": "norae",
+          "kind": "固有词",
+          "meaning": "歌",
+          "note": "完版系统的插歌传统"
+        },
+        {
+          "word": "사랑",
+          "roman": "sarang",
+          "kind": "固有词",
+          "meaning": "爱",
+          "note": "孝爱与人伦之情"
+        }
+      ],
+      "bookTitleVerifiedInSource": true
+    },
+    "honggildong": {
+      "titleKo": "홍길동전",
+      "authorKo": "작자·창작 연대 미상",
+      "author": "作者不详（传统相传许筠作）",
+      "subtitleKo": "홍길동전",
+      "word": "율도국",
+      "wordRoman": "yuldoguk",
+      "syllables": [
+        {
+          "char": "율",
+          "roman": "yul"
+        },
+        {
+          "char": "도",
+          "roman": "do"
+        },
+        {
+          "char": "국",
+          "roman": "guk"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "홍길동",
+          "roman": "honggildong",
+          "kind": "固有词",
+          "meaning": "洪吉童（主人公名）",
+          "note": "庶子出身的传奇英雄之名，见原题"
+        },
+        {
+          "word": "율도국",
+          "roman": "yuldoguk",
+          "kind": "汉字词",
+          "meaning": "栗岛国（율도국）",
+          "note": "吉童在海外建立的乌托邦岛国",
+          "hanja": "栗島國"
+        },
+        {
+          "word": "사람",
+          "roman": "saram",
+          "kind": "固有词",
+          "meaning": "人",
+          "note": "被压迫者与百姓"
+        },
+        {
+          "word": "자유",
+          "roman": "jayu",
+          "kind": "汉字词",
+          "meaning": "自由",
+          "note": "挣脱嫡庶枷锁",
+          "hanja": "自由"
+        },
+        {
+          "word": "영웅",
+          "roman": "yeongung",
+          "kind": "汉字词",
+          "meaning": "英雄",
+          "note": "劫富济贫的侠盗英雄",
+          "hanja": "英雄"
+        }
+      ],
+      "bookTitleVerifiedInSource": true
+    },
+    "yeolha": {
+      "titleKo": "열하일기",
+      "authorKo": "박지원",
+      "author": "朴趾源",
+      "subtitleKo": "열하일기",
+      "word": "산해관",
+      "wordRoman": "sanhaegwan",
+      "syllables": [
+        {
+          "char": "산",
+          "roman": "san"
+        },
+        {
+          "char": "해",
+          "roman": "hae"
+        },
+        {
+          "char": "관",
+          "roman": "gwan"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "산해관",
+          "roman": "sanhaegwan",
+          "kind": "汉字词",
+          "meaning": "山海关",
+          "note": "燕行路上的天下第一关，也是观察帝国制度之处",
+          "hanja": "山海關"
+        },
+        {
+          "word": "중국",
+          "roman": "jungguk",
+          "kind": "汉字词",
+          "meaning": "中国",
+          "note": "燕行使者笔下的清代中国",
+          "hanja": "中國"
+        },
+        {
+          "word": "사람",
+          "roman": "saram",
+          "kind": "固有词",
+          "meaning": "人",
+          "note": "集市、车夫、百姓与官员群像"
+        },
+        {
+          "word": "학문",
+          "roman": "hakmun",
+          "kind": "汉字词",
+          "meaning": "学问",
+          "note": "实学经世致用的求知",
+          "hanja": "學問"
+        },
+        {
+          "word": "사랑",
+          "roman": "sarang",
+          "kind": "固有词",
+          "meaning": "爱",
+          "note": "贯穿文学史的基本情感词"
+        }
+      ],
+      "bookTitleVerifiedInSource": true
+    },
+    "mujung": {
+      "titleKo": "무정",
+      "authorKo": "이광수",
+      "author": "李光洙",
+      "subtitleKo": "무정",
+      "word": "이형식",
+      "wordRoman": "ihyeongsik",
+      "syllables": [
+        {
+          "char": "이",
+          "roman": "i"
+        },
+        {
+          "char": "형",
+          "roman": "hyeong"
+        },
+        {
+          "char": "식",
+          "roman": "sik"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "이형식",
+          "roman": "ihyeongsik",
+          "kind": "汉字词",
+          "meaning": "李亨植（主人公名）",
+          "note": "在旧家庭与新思想间摇摆的青年男主人公",
+          "hanja": "李亨植"
+        },
+        {
+          "word": "박영채",
+          "roman": "bagyeongchae",
+          "kind": "汉字词",
+          "meaning": "朴英彩（人物名）",
+          "note": "作品中重要的女性人物之一",
+          "hanja": "朴英彩"
+        },
+        {
+          "word": "학교",
+          "roman": "hakgyo",
+          "kind": "汉字词",
+          "meaning": "学校",
+          "note": "新式教育与现代知识的空间",
+          "hanja": "學校"
+        },
+        {
+          "word": "사람",
+          "roman": "saram",
+          "kind": "固有词",
+          "meaning": "人",
+          "note": "新人与旧人"
+        },
+        {
+          "word": "시간",
+          "roman": "sigan",
+          "kind": "汉字词",
+          "meaning": "时间",
+          "note": "流逝的时间",
+          "hanja": "時間"
+        }
+      ],
+      "bookTitleVerifiedInSource": true
+    },
+    "wings": {
+      "titleKo": "날개",
+      "authorKo": "이상",
+      "author": "李箱",
+      "subtitleKo": "날개",
+      "word": "아달린",
+      "wordRoman": "adalrin",
+      "syllables": [
+        {
+          "char": "아",
+          "roman": "a"
+        },
+        {
+          "char": "달",
+          "roman": "dal"
+        },
+        {
+          "char": "린",
+          "roman": "rin"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "아달린",
+          "roman": "adalrin",
+          "kind": "外来词",
+          "meaning": "阿达林（安眠药 Adalin）",
+          "note": "主人公误当作阿司匹林服用的安眠药"
+        },
+        {
+          "word": "날개",
+          "roman": "nalgae",
+          "kind": "固有词",
+          "meaning": "翅膀",
+          "note": "渴望飞翔与才能复苏的核心隐喻"
+        },
+        {
+          "word": "아내",
+          "roman": "anae",
+          "kind": "固有词",
+          "meaning": "妻子",
+          "note": "妻子与家庭生活的荒诞处境"
+        },
+        {
+          "word": "시간",
+          "roman": "sigan",
+          "kind": "汉字词",
+          "meaning": "时间",
+          "note": "流逝的时间",
+          "hanja": "時間"
+        },
+        {
+          "word": "자유",
+          "roman": "jayu",
+          "kind": "汉字词",
+          "meaning": "自由",
+          "note": "不受束缚的状态",
+          "hanja": "自由"
+        }
+      ],
+      "bookTitleVerifiedInSource": true
+    },
+    "azalea": {
+      "titleKo": "진달래꽃",
+      "authorKo": "김소월",
+      "author": "金素月",
+      "subtitleKo": "진달래꽃",
+      "word": "진달래",
+      "wordRoman": "jindalrae",
+      "syllables": [
+        {
+          "char": "진",
+          "roman": "jin"
+        },
+        {
+          "char": "달",
+          "roman": "dal"
+        },
+        {
+          "char": "래",
+          "roman": "rae"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "진달래",
+          "roman": "jindalrae",
+          "kind": "固有词",
+          "meaning": "金达莱（杜鹃花）",
+          "note": "全诗核心花名，取自已核实标题前三音节"
+        },
+        {
+          "word": "눈물",
+          "roman": "nunmul",
+          "kind": "固有词",
+          "meaning": "眼泪",
+          "note": "思念成泪"
+        },
+        {
+          "word": "마음",
+          "roman": "maeum",
+          "kind": "固有词",
+          "meaning": "心、心意",
+          "note": "眷恋与哀怨"
+        },
+        {
+          "word": "노래",
+          "roman": "norae",
+          "kind": "固有词",
+          "meaning": "歌",
+          "note": "民谣调式的歌唱性"
+        },
+        {
+          "word": "사람",
+          "roman": "saram",
+          "kind": "固有词",
+          "meaning": "人",
+          "note": "远行的「你」"
+        }
+      ],
+      "bookTitleVerifiedInSource": true
+    },
+    "stars": {
+      "titleKo": "하늘과 바람과 별과 시",
+      "authorKo": "윤동주",
+      "author": "尹东柱",
+      "subtitleKo": "하늘과 바람과 별과 시",
+      "word": "별빛이",
+      "wordRoman": "byeolbichi",
+      "syllables": [
+        {
+          "char": "별",
+          "roman": "byeol"
+        },
+        {
+          "char": "빛",
+          "roman": "bit"
+        },
+        {
+          "char": "이",
+          "roman": "i"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "별빛",
+          "roman": "byeolbit",
+          "kind": "固有词",
+          "meaning": "星光",
+          "note": "夜空星光的纯净与抚慰"
+        },
+        {
+          "word": "하늘",
+          "roman": "haneul",
+          "kind": "固有词",
+          "meaning": "天空",
+          "note": "《序诗》中仰望而无愧的天空"
+        },
+        {
+          "word": "바람",
+          "roman": "baram",
+          "kind": "固有词",
+          "meaning": "风",
+          "note": "诗集题名四元素之一"
+        },
+        {
+          "word": "마음",
+          "roman": "maeum",
+          "kind": "固有词",
+          "meaning": "心",
+          "note": "纯洁无愧的心境"
+        },
+        {
+          "word": "사람",
+          "roman": "saram",
+          "kind": "固有词",
+          "meaning": "人",
+          "note": "与他人相爱的伦理"
+        }
+      ],
+      "bookTitleVerifiedInSource": true
+    },
+    "buckwheat": {
+      "titleKo": "메밀꽃 필 무렵",
+      "authorKo": "이효석",
+      "author": "李孝石",
+      "subtitleKo": "메밀꽃 필 무렵",
+      "word": "메밀꽃",
+      "wordRoman": "memilkkot",
+      "syllables": [
+        {
+          "char": "메",
+          "roman": "me"
+        },
+        {
+          "char": "밀",
+          "roman": "mil"
+        },
+        {
+          "char": "꽃",
+          "roman": "kkot"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "메밀꽃",
+          "roman": "memilkkot",
+          "kind": "固有词",
+          "meaning": "荞麦花",
+          "note": "取自已核实原题首词，月光下的白色花海"
+        },
+        {
+          "word": "달빛",
+          "roman": "dalbit",
+          "kind": "固有词",
+          "meaning": "月光",
+          "note": "如盐如雪的银色光感"
+        },
+        {
+          "word": "사랑",
+          "roman": "sarang",
+          "kind": "固有词",
+          "meaning": "爱",
+          "note": "贯穿文学史的基本情感词"
+        },
+        {
+          "word": "시간",
+          "roman": "sigan",
+          "kind": "汉字词",
+          "meaning": "时间",
+          "note": "流逝的时间",
+          "hanja": "時間"
+        },
+        {
+          "word": "자유",
+          "roman": "jayu",
+          "kind": "汉字词",
+          "meaning": "自由",
+          "note": "不受束缚的状态",
+          "hanja": "自由"
+        }
+      ],
+      "bookTitleVerifiedInSource": true
+    },
+    "shower": {
+      "titleKo": "소나기",
+      "authorKo": "황순원",
+      "author": "黄顺元",
+      "subtitleKo": "소나기",
+      "word": "소나기",
+      "wordRoman": "sonagi",
+      "syllables": [
+        {
+          "char": "소",
+          "roman": "so"
+        },
+        {
+          "char": "나",
+          "roman": "na"
+        },
+        {
+          "char": "기",
+          "roman": "gi"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "소나기",
+          "roman": "sonagi",
+          "kind": "固有词",
+          "meaning": "阵雨",
+          "note": "骤然而至又骤然消歇的青春之雨"
+        },
+        {
+          "word": "수숫단",
+          "roman": "susutdan",
+          "kind": "固有词",
+          "meaning": "玉米垛",
+          "note": "少年少女躲雨的草堆"
+        },
+        {
+          "word": "사랑",
+          "roman": "sarang",
+          "kind": "固有词",
+          "meaning": "爱",
+          "note": "贯穿文学史的基本情感词"
+        },
+        {
+          "word": "사람",
+          "roman": "saram",
+          "kind": "固有词",
+          "meaning": "人",
+          "note": "小说人物与众生"
+        },
+        {
+          "word": "자유",
+          "roman": "jayu",
+          "kind": "汉字词",
+          "meaning": "自由",
+          "note": "不受束缚的状态",
+          "hanja": "自由"
+        }
+      ],
+      "bookTitleVerifiedInSource": true
+    },
+    "plaza": {
+      "titleKo": "광장",
+      "authorKo": "최인훈",
+      "author": "崔仁勋",
+      "subtitleKo": "광장",
+      "word": "중립국",
+      "wordRoman": "jungripguk",
+      "syllables": [
+        {
+          "char": "중",
+          "roman": "jung"
+        },
+        {
+          "char": "립",
+          "roman": "rip"
+        },
+        {
+          "char": "국",
+          "roman": "guk"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "중립국",
+          "roman": "jungripguk",
+          "kind": "汉字词",
+          "meaning": "中立国",
+          "note": "战俘遣返处最震撼的选择回答，已核实见原词条",
+          "hanja": "中立國"
+        },
+        {
+          "word": "광장",
+          "roman": "gwangjang",
+          "kind": "汉字词",
+          "meaning": "广场",
+          "note": "开放而喧嚣的公共空间母题",
+          "hanja": "廣場"
+        },
+        {
+          "word": "세상",
+          "roman": "sesang",
+          "kind": "固有词",
+          "meaning": "世界、社会",
+          "note": "被意识形态撕裂的世界"
+        },
+        {
+          "word": "자유",
+          "roman": "jayu",
+          "kind": "汉字词",
+          "meaning": "自由",
+          "note": "四方不属的自由幻觉与代价",
+          "hanja": "自由"
+        },
+        {
+          "word": "전쟁",
+          "roman": "jeonjaeng",
+          "kind": "汉字词",
+          "meaning": "战争",
+          "note": "朝鲜战争与历史暴力",
+          "hanja": "戰爭"
+        }
+      ],
+      "bookTitleVerifiedInSource": true
+    },
+    "ball": {
+      "titleKo": "난장이가 쏘아올린 작은 공",
+      "authorKo": "조세희",
+      "author": "赵世熙",
+      "subtitleKo": "난장이가 쏘아올린 작은 공",
+      "word": "작은공",
+      "wordRoman": "jageungong",
+      "syllables": [
+        {
+          "char": "작",
+          "roman": "jak"
+        },
+        {
+          "char": "은",
+          "roman": "eun"
+        },
+        {
+          "char": "공",
+          "roman": "gong"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "철거민",
+          "roman": "cheolgeomin",
+          "kind": "汉字词",
+          "meaning": "拆迁户、被迁居民",
+          "note": "七十年代城市改造中被驱逐的居民",
+          "hanja": "撤去民"
+        },
+        {
+          "word": "도시",
+          "roman": "dosi",
+          "kind": "汉字词",
+          "meaning": "城市",
+          "note": "现代化与拆迁的空间",
+          "hanja": "都市"
+        },
+        {
+          "word": "사랑",
+          "roman": "sarang",
+          "kind": "固有词",
+          "meaning": "爱",
+          "note": "贯穿文学史的基本情感词"
+        },
+        {
+          "word": "시간",
+          "roman": "sigan",
+          "kind": "汉字词",
+          "meaning": "时间",
+          "note": "流逝的时间",
+          "hanja": "時間"
+        },
+        {
+          "word": "기억",
+          "roman": "gieok",
+          "kind": "汉字词",
+          "meaning": "记忆",
+          "note": "记住与遗忘",
+          "hanja": "記憶"
+        }
+      ],
+      "bookTitleVerifiedInSource": true,
+      "spacedForm": "작은 공",
+      "chaptersKo": [
+        "뫼비우스의 띠",
+        "칼날",
+        "우주여행",
+        "난장이가 쏘아올린 작은 공",
+        "육교 위에서",
+        "궤도회전",
+        "기계도시",
+        "은강 노동가족의 생계비",
+        "잘못은 신에게도 있다",
+        "클라인씨의 병",
+        "내 그물로 오는 가시고기",
+        "에필로그"
+      ]
+    }
+  }
+}
