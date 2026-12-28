@@ -2,13 +2,26 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%238df0c1'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="夜航书库 · 서사의 밤 — 韩国文学三千年 3D 文学探索数字图书馆：16 座文学意象世界、73 位作家 462 部作品百科与 26 篇公版韩语诗歌原典。" />
+    <meta name="theme-color" content="#09111f" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%238df0c1'/%3E%3C/svg%3E" />
     <title>夜航书库</title>
-    <script type="module" crossorigin src="./assets/index-B7s60Hvk.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D5amDyOG.css">
+    <style>
+      #nl-boot-splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 8vw; background: radial-gradient(ellipse at 70% 30%, #1c2b3f 0%, #09111f 70%); color: #f6ecda; font-family: "Songti SC", STSong, SimSun, Georgia, serif; box-sizing: border-box; }
+      #nl-boot-splash .nl-kicker { font-size: 13px; letter-spacing: 0.2em; color: #e4c07d; margin-bottom: 14px; }
+      #nl-boot-splash h1 { margin: 0 0 10px; font-size: clamp(40px, 7vw, 72px); letter-spacing: 0.14em; font-weight: 700; }
+      #nl-boot-splash .nl-sub { font-size: 15px; color: rgba(240, 228, 204, 0.78); margin-bottom: 24px; }
+      #nl-boot-splash .nl-bar { width: min(300px, 70vw); height: 4px; border-radius: 4px; background: rgba(228, 192, 125, 0.18); overflow: hidden; }
+      #nl-boot-splash .nl-bar span { display: block; width: 40%; height: 100%; background: #e4c07d; animation: nlBootMove 1.1s ease-in-out infinite; }
+      @keyframes nlBootMove { 0% { transform: translateX(-100%); } 100% { transform: translateX(350%); } }
+    </style>
+    <script type="module" crossorigin src="./assets/index-CzrKAkAn.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/react-gfIW74fC.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-C9vhuGvr.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Cyd6DF7_.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div id="nl-boot-splash" aria-label="正在载入夜航书库"><div class="nl-kicker">서사의 밤 · KOREAN LITERATURE NOCTURNE</div><h1>夜航书库</h1><div class="nl-sub">翻开一本书，走到句号以外的地方 · 正在点亮书库…</div><div class="nl-bar"><span></span></div></div></div>
   </body>
 </html>
