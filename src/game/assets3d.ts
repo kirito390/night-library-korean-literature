@@ -130,10 +130,10 @@ function upgradePendingForModel(name: ModelName): void {
  * fallback placeholders currently in the live scene, so entering a world before download
  * completes never permanently strands placeholder boxes. Failed fetches retry once after 2s.
  */
-export function preloadModels(timeoutMs = 30000): Promise<void> {
+export function preloadModels(timeoutMs = 60000): Promise<void> {
   if (preloadPromise) return preloadPromise;
   const loader = new GLTFLoader();
-  const jobs = MODEL_NAMES.map(async (name) => {
+  const loadOne = async (name: ModelName): Promise<void> => {
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
         const gltf = await loader.loadAsync(`./models/${name}.glb`);
@@ -158,12 +158,26 @@ export function preloadModels(timeoutMs = 30000): Promise<void> {
         }
       }
     }
-  });
+  };
 
-  const allSettled = Promise.allSettled(jobs).then(() => undefined);
-  // Safety bound for callers waiting on the initial batch; late arrivals still hot-swap via upgradePendingForModel.
+  // Progressive background preload: give critical UI/JS and initial title paint priority on constrained networks,
+  // then fetch at most 3 GLBs concurrently. Any model already placed as fallback hot-swaps in on arrival.
+  const runPool = (async () => {
+    await new Promise((r) => window.setTimeout(r, 2000));
+    const queue: ModelName[] = [...MODEL_NAMES];
+    const worker = async () => {
+      while (queue.length > 0) {
+        const next = queue.shift();
+        if (!next) break;
+        await loadOne(next);
+      }
+    };
+    await Promise.all([worker(), worker(), worker()]);
+  })();
+
+  // Safety bound for callers waiting on initial batch; late arrivals still hot-swap via upgradePendingForModel.
   preloadPromise = Promise.race([
-    allSettled,
+    runPool,
     new Promise<void>((resolve) => window.setTimeout(resolve, timeoutMs)),
   ]);
   return preloadPromise;

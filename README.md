@@ -169,6 +169,6 @@ npm run verify     # 官方冒烟自检：非黑屏、Space 进入、W/D 方向�
 
 1. 推送到 `main`（或手动触发 workflow）时，GitHub Actions 自动执行 `npm ci` → `npm run build`（含 `tsc -b`）→ `npm run verify`（官方渲染/方向/暂停自测）→ `npm run verify:pages`（在 `/night-library-korean-literature/` 真实子路径与 `404.html` 回退下测试打包后的 `dist/` 产物）。
 2. 只有全部测试通过后，才会把**通过测试的同一个 `dist/`** 以非强制（fast-forward）提交方式发布到 `gh-pages` 分支；仓库 Pages 源设置保持不变。
-3. 依赖清理：移除了源码零引用的 `phaser`、`@dimforge/rapier3d-compat` 与未使用的测试依赖，减少安装开销；百科、诗歌、闯关三个弹窗（含大体积百科 JSON）改为 `React.lazy` 按需分包加载，缩小首屏入口 JS。
+3. 依赖清理：移除了源码零引用的 `phaser`、`@dimforge/rapier3d-compat` 与未使用的测试依赖，减少安装开销；百科、诗歌、闯关三个弹窗（含大体积百科 JSON）改为 `React.lazy` 按需分包加载，缩小首屏入口 JS；GLB 模型预载在标题首屏绘制窗口后启动并限制为最多 3 个并发渐进下载，配合原地热替换不抢占首屏带宽。
 4. 韩语语音包保护：当系统未安装韩语（`ko-KR`）语音时，诗歌与词条朗读不再退回默认中文声调朗读韩文，而是明确提示缺失语音包；「听力辨义」闯关题自动切换为文字提示辅助作答，避免错误发音误导学习者。
 5. 原典校勘：尹东柱《序诗》首行末词据通行本校正为一个音节的笔误（上游维基文库子页将「우러러」误录为「우-르-러」），已在 `editionNote` 中公开说明校勘依据。
