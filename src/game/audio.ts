@@ -2,6 +2,7 @@
  * Procedural Web Audio score & sound design for Night Library.
  * Autoplay-compliant: AudioContext is created/resumed only on a user gesture.
  */
+import { getKoreanVoice } from "./tts";
 
 export type SfxId =
   | "ui"
@@ -333,13 +334,13 @@ export class AudioSystem {
   speakKorean(text: string): boolean {
     try {
       if (!("speechSynthesis" in window)) return false;
+      const koVoice = getKoreanVoice();
+      if (!koVoice) return false; // Never read Korean with a non-Korean default voice (causes wrong pronunciation).
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "ko-KR";
       u.rate = 0.78;
-      const voices = window.speechSynthesis.getVoices();
-      const koVoice = voices.find((v) => v.lang.toLowerCase().startsWith("ko"));
-      if (koVoice) u.voice = koVoice;
+      u.voice = koVoice;
       window.speechSynthesis.speak(u);
       return true;
     } catch {

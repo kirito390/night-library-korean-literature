@@ -4,6 +4,7 @@ import { ModalShell } from "./Modals";
 import { ATLAS_POEMS, type PoemItem } from "@/game/atlas/encyclopedia";
 import { getBook, type BookId } from "@/game/literature";
 import { getController, type HudSnapshot } from "@/game/store";
+import { getKoreanVoice } from "@/game/tts";
 
 let pendingPoemId: string | null = null;
 
@@ -99,8 +100,13 @@ export function PoetryModal({ s }: { s: HudSnapshot }) {
     setTtsNotice(null);
     const pieces = chunks.flatMap((t) => chunkText(t));
     if (pieces.length === 0) return;
-    const voices = window.speechSynthesis.getVoices();
-    const koVoice = voices.find((v) => v.lang.toLowerCase().startsWith("ko"));
+    const koVoice = getKoreanVoice();
+    if (!koVoice) {
+      setTtsNotice("当前设备未检测到韩语（ko-KR）语音包。为避免用中文声调误读韩文，已停止朗读；在系统语言设置中添加韩语语音后可收听准确发音。");
+      setSpeaking(false);
+      setSpeakingLabel("");
+      return;
+    }
     setSpeaking(true);
     setSpeakingLabel(label);
 
@@ -113,11 +119,14 @@ export function PoetryModal({ s }: { s: HudSnapshot }) {
       const u = new SpeechSynthesisUtterance(pieces[idx]);
       u.lang = "ko-KR";
       u.rate = 0.86;
-      if (koVoice) u.voice = koVoice;
+      u.voice = koVoice;
       u.onend = () => speakAt(idx + 1);
-      u.onerror = () => {
+      u.onerror = (ev) => {
         setSpeaking(false);
         setSpeakingLabel("");
+        if (ev.error !== "canceled" && ev.error !== "interrupted") {
+          setTtsNotice("语音朗读被系统中止，请确认系统已安装并启用韩语（ko-KR）语音包。");
+        }
       };
       window.speechSynthesis.speak(u);
     };

@@ -59,7 +59,7 @@ export class Input {
     on<KeyboardEvent>(window, "keydown", (e) => {
       const el = e.target as HTMLElement | null;
       const tag = el?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.code !== "Escape" && (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT")) return;
       if (tag === "BUTTON" && (e.code === "Space" || e.code === "Enter")) return;
       if (e.code === "Space" || mIsArrow(e.code)) e.preventDefault();
       if (e.repeat) return;

@@ -5,6 +5,17 @@ import { ATLAS_AUTHORS, ATLAS_ERAS, ATLAS_POEMS, ATLAS_WORK_COUNT, poemsForAutho
 import { getController, type HudSnapshot } from "@/game/store";
 import { focusPoem } from "./PoetryModal";
 
+function authorScore(a: AtlasAuthor, q: string): number {
+  if (!q) return 0;
+  if (a.nameZh.toLowerCase().includes(q) || a.nameKo.toLowerCase().includes(q)) return 100;
+  for (const w of a.works) {
+    if (w.titleKo.toLowerCase() === q || (w.titleZh || "").toLowerCase() === q) return 95;
+  }
+  if (a.works.some((w) => w.titleKo.toLowerCase().includes(q) || (w.titleZh || "").toLowerCase().includes(q))) return 80;
+  if (a.works.some((w) => (w.titleEn || "").toLowerCase().includes(q))) return 60;
+  return 20;
+}
+
 export function AtlasModal({ s }: { s: HudSnapshot }) {
   const c = getController();
   const [query, setQuery] = useState("");
@@ -13,11 +24,16 @@ export function AtlasModal({ s }: { s: HudSnapshot }) {
 
   const filteredAuthors = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return ATLAS_AUTHORS.filter((a) => {
+    const list = ATLAS_AUTHORS.filter((a) => {
       if (era !== "all" && a.eraKey !== era) return false;
       if (!q) return true;
       return authorMatches(a, q);
     });
+    if (!q) return list;
+    return list
+      .map((a, i) => ({ a, i, score: authorScore(a, q) }))
+      .sort((x, y) => (y.score - x.score || x.i - y.i))
+      .map((x) => x.a);
   }, [query, era]);
 
   const selected: AtlasAuthor = useMemo(() => {
@@ -71,7 +87,7 @@ export function AtlasModal({ s }: { s: HudSnapshot }) {
               type="search"
               placeholder="搜索中文名、韩文名、原题、译名或主题…"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => { setQuery(e.target.value); setSelectedSlug(""); }}
               data-testid="atlas-search-input"
               aria-label="搜索作家或作品"
             />

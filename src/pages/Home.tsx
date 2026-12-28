@@ -1,4 +1,4 @@
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { Suspense, lazy, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   Award,
   BookOpen,
@@ -30,14 +30,19 @@ import {
   SettingsModal,
 } from "@/components/Modals";
 import { ChapterVictory, FinaleScreen, GameoverOverlay, PauseOverlay, TitleScreen } from "@/components/EndScreens";
-import { AtlasModal } from "@/components/AtlasModal";
-import { PoetryModal } from "@/components/PoetryModal";
-import { QuizModal } from "@/components/QuizModal";
 import { Minimap } from "@/components/Minimap";
+import { subscribeModelProgress } from "@/game/assets3d";
+
+const LazyAtlasModal = lazy(() => import("@/components/AtlasModal").then((m) => ({ default: m.AtlasModal })));
+const LazyPoetryModal = lazy(() => import("@/components/PoetryModal").then((m) => ({ default: m.PoetryModal })));
+const LazyQuizModal = lazy(() => import("@/components/QuizModal").then((m) => ({ default: m.QuizModal })));
 
 export default function Home() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const s = useSyncExternalStore(hudStore.subscribe, hudStore.getSnapshot);
+  const [modelProgress, setModelProgress] = useState({ loaded: 11, total: 11 });
+
+  useEffect(() => subscribeModelProgress((loaded, total) => setModelProgress({ loaded, total })), []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -300,9 +305,17 @@ export default function Home() {
       {s.modal === "puzzle" && <PuzzleModal s={s} />}
       {s.modal === "journal" && <JournalModal s={s} />}
       {s.modal === "settings" && <SettingsModal s={s} />}
-      {s.modal === "atlas" && <AtlasModal s={s} />}
-      {s.modal === "poetry" && <PoetryModal s={s} />}
-      {s.modal === "quiz" && <QuizModal s={s} />}
+      <Suspense fallback={<div className="modal-lazy-backdrop" role="status"><div className="modal-lazy-card">正在翻开卷宗…</div></div>}>
+        {s.modal === "atlas" && <LazyAtlasModal s={s} />}
+        {s.modal === "poetry" && <LazyPoetryModal s={s} />}
+        {s.modal === "quiz" && <LazyQuizModal s={s} />}
+      </Suspense>
+
+      {modelProgress.loaded < modelProgress.total && (
+        <div className="model-loading-pill" data-testid="model-loading-badge" role="status">
+          正在装帧 Blender 书库模型… {modelProgress.loaded}/{modelProgress.total}
+        </div>
+      )}
 
       {/* Book opening transition */}
       {s.transition.active && (

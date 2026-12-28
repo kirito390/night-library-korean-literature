@@ -1,0 +1,59 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build production bundle (includes tsc -b)
+        run: npm run build
+
+      - name: Run built-in smoke verification
+        run: npm run verify
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+
+      - name: Verify exact Pages artifact under subpath before publishing
+        run: npm run verify:pages
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+
+      - name: Publish verified dist to gh-pages branch (fast-forward only)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PUBLISH_DIR="$(mktemp -d)"
+          git clone --branch gh-pages --single-branch --depth 1 "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$PUBLISH_DIR"
+          find "$PUBLISH_DIR" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r dist/. "$PUBLISH_DIR/"
+          cd "$PUBLISH_DIR"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to deploy."
+          else
+            git commit -m "Deploy Pages from ${GITHUB_SHA}"
+            git push origin gh-pages
+          fi

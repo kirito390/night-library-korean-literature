@@ -13,6 +13,7 @@ import { BOOKS, getBook, type BookId, type BookSpec } from "./literature";
 import { loadSave, persistSave, wipeSave, defaultSave, type QualityTier, type SaveData } from "./save";
 import { buildBookWorld, buildLibraryWorld, setTargetActivated, spawnSyllableOrb } from "./worlds";
 import { buildExpandedBookWorld, isExpandedBookId } from "./worldsExpanded";
+import { clearPendingPlacements } from "./assets3d";
 import type { BuildContext, WorldNode, WorldScene } from "./worldTypes";
 import {
   hudStore,
@@ -41,6 +42,9 @@ declare global {
       getHazards: () => { x: number; z: number; radius: number }[];
       setEnergy: (v: number) => void;
       step: (seconds: number) => void;
+      pauseLoop: () => void;
+      resumeLoop: () => void;
+      stepFrames: (count: number) => void;
       getRenderStats: () => { calls: number; triangles: number; renderer: string };
       getBookWord: () => string;
     };
@@ -275,6 +279,13 @@ export class NightLibraryGame implements GameController {
         const steps = Math.min(1200, Math.ceil(seconds * 60));
         for (let i = 0; i < steps; i++) this.update(1 / 60);
       },
+      pauseLoop: () => this.loop.stop(),
+      resumeLoop: () => this.loop.start(),
+      stepFrames: (count: number) => {
+        const steps = Math.min(600, Math.max(1, Math.floor(count)));
+        for (let i = 0; i < steps; i++) this.update(1 / 60);
+        this.render();
+      },
       getRenderStats: () => ({
         calls: this.renderer.info.render.calls,
         triangles: this.renderer.info.render.triangles,
@@ -289,6 +300,7 @@ export class NightLibraryGame implements GameController {
   // ─── World management ──────────────────────────────────────────────
 
   private loadWorld(key: "library" | BookId): void {
+    clearPendingPlacements();
     if (this.world) {
       this.world.scene.remove(
         this.player.group,
@@ -654,7 +666,7 @@ export class NightLibraryGame implements GameController {
   speakKorean(text: string): void {
     const ok = this.audio.speakKorean(text);
     this.audio.sfx("ui");
-    if (!ok) this.toast("当前浏览器不支持语音朗读，可对照罗马音发音。", "info");
+    if (!ok) this.toast("当前设备未安装韩语（ko-KR）语音包，为避免用中文声调误读，已停止朗读。可在系统语言设置中添加韩语语音。", "info");
   }
 
   rotateCamera(delta: number): void {

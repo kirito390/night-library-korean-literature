@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { hasKoreanVoice, onKoreanVoiceChange } from "@/game/tts";
 import { Award, BookOpen, CheckCircle2, Compass, GraduationCap, RotateCcw, Trophy, Volume2, XCircle } from "lucide-react";
 import { ModalShell } from "./Modals";
 import { ATLAS_AUTHORS, ATLAS_POEMS } from "@/game/atlas/encyclopedia";
@@ -12,6 +13,7 @@ interface QuizQuestion {
   subPrompt?: string;
   koreanBlock?: string;
   speakText?: string;
+  hintText?: string;
   options: string[];
   answerIndex: number;
   explain: string;
@@ -47,6 +49,7 @@ function makeQuestion(opts: Omit<QuizQuestion, "options" | "answerIndex"> & { an
     subPrompt: opts.subPrompt,
     koreanBlock: opts.koreanBlock,
     speakText: opts.speakText,
+    hintText: opts.hintText,
     options,
     answerIndex: options.indexOf(opts.answer),
     explain: opts.explain,
@@ -135,8 +138,9 @@ function buildQuestionBank(): QuizQuestion[] {
           id: `listen-${b.id}`,
           category: "听力辨义",
           prompt: "点击播放按钮听韩语发音，选出你听到的词对应的中文意思。",
-          subPrompt: "可以反复点击播放；拼写为罗马音辅助回忆",
+          subPrompt: "可以反复点击播放；无韩语语音包时显示文字辅助",
           speakText: v2.word,
+          hintText: v2.roman,
           answer: v2.meaning,
           distractors: meaningPool,
           explain: `你听到的是「${v2.word}」（${v2.roman}），意思是「${v2.meaning}」。${v2.note}`,
@@ -153,6 +157,7 @@ function buildQuestionBank(): QuizQuestion[] {
         category: "听力辨义",
         prompt: "仔细听这段韩语朗读——它是哪一本书的标题？",
         speakText: b.titleKo,
+        hintText: b.titleKo,
         answer: `《${b.title}》`,
         distractors: BOOKS.map((o) => `《${o.title}》`),
         explain: `这段朗读是「${b.titleKo}」，即 ${b.author} 的《${b.title}》。`,
@@ -220,7 +225,7 @@ function buildQuestionBank(): QuizQuestion[] {
       explain: "《热河日记》是 1780 年朴趾源随燕行使赴清的汉文燕行录，以「利用厚生」实学精神观察长城、市集与工艺。",
     },
     {
-      prompt: "赵世熙的连作小说《矮子射出的小球》共由 12 篇连作组成，作为全书书名的标题作排在第几篇？",
+      prompt: "赵世熙的连作小说《矮子射上来的小球》共由 12 篇连作组成，作为全书书名的标题作排在第几篇？",
       answer: "第 4 篇",
       distractors: ["第 1 篇", "第 7 篇", "第 12 篇（末篇）"],
       explain: `本作 12 篇目录里标题作「${byId("ball").titleKo}」位于第 4 篇（1976 年发表），本馆目录已按大百科正文核对。`,
@@ -307,6 +312,14 @@ export function QuizModal({ s }: { s: HudSnapshot }) {
   const [score, setScore] = useState(0);
   const [records, setRecords] = useState<AnswerRecord[]>([]);
   const recordedRef = useRef(false);
+  const [koVoiceReady, setKoVoiceReady] = useState(() => hasKoreanVoice());
+
+  useEffect(() => {
+    const update = () => setKoVoiceReady(hasKoreanVoice());
+    const off = onKoreanVoiceChange(update);
+    const timer = window.setTimeout(update, 800);
+    return () => { off(); window.clearTimeout(timer); };
+  }, []);
 
   const current = questions[index];
   const total = questions.length;
@@ -367,9 +380,20 @@ export function QuizModal({ s }: { s: HudSnapshot }) {
               {current.koreanBlock && <div className="quiz-ko-box ko-font">{current.koreanBlock}</div>}
 
               {current.speakText && (
-                <button className="btn btn-gold btn-sm quiz-listen-btn" onClick={() => c.speakKorean(current.speakText!)} data-testid="quiz-tts-play">
-                  <Volume2 size={15} /> 播放韩语朗读
-                </button>
+                koVoiceReady ? (
+                  <button className="btn btn-gold btn-sm quiz-listen-btn" onClick={() => c.speakKorean(current.speakText!)} data-testid="quiz-tts-play">
+                    <Volume2 size={15} /> 播放韩语朗读
+                  </button>
+                ) : current.category === "听力辨义" ? (
+                  <div className="quiz-voice-fallback" data-testid="quiz-voice-fallback">
+                    <p className="quiz-voice-note">当前设备未安装韩语（ko-KR）语音包，已切换为文字提示辅助作答（不播放中文替代音）。</p>
+                    <div className="quiz-ko-box ko-font">{current.speakText}{current.hintText && current.hintText !== current.speakText ? `（${current.hintText}）` : ""}</div>
+                  </div>
+                ) : (
+                  <div className="quiz-voice-fallback" data-testid="quiz-voice-fallback">
+                    <p className="quiz-voice-note">当前设备未安装韩语（ko-KR）语音包，朗读功能已停用（不会用其他语言误读），可直接对照文字作答。</p>
+                  </div>
+                )
               )}
 
               <div className="quiz-options">
